@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTest Pro | Smart Testing Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <style>
+        /* Base Styles */
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a56d4;
+    --secondary: #7209b7;
+    --success: #4cc9f0;
+    --danger: #f72585;
+    --warning: #f8961e;
+    --info: #4895ef;
+    --dark: #2b2d42;
+    --light: #f8f9fa;
+    --glass: rgba(255, 255, 255, 0.1);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background Animation */
+.bg-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    animation: float 20s infinite linear;
+}
+
+.circle:nth-child(1) {
+    width: 80px;
+    height: 80px;
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.circle:nth-child(2) {
+    width: 120px;
+    height: 120px;
+    top: 60%;
+    left: 80%;
+    animation-delay: -5s;
+}
+
+.circle:nth-child(3) {
+    width: 60px;
+    height: 60px;
+    top: 80%;
+    left: 20%;
+    animation-delay: -10s;
+}
+
+.circle:nth-child(4) {
+    width: 100px;
+    height: 100px;
+    top: 30%;
+    left: 70%;
+    animation-delay: -15s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-100px) rotate(180deg);
+    }
+}
+
+/* Glass Effect */
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: var(--shadow);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 40px;
+    border-radius: 30px;
+    animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo */
+.logo {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.logo i {
+    font-size: 4rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.logo h1 {
+    font-size: 3.5rem;
+    color: white;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.logo h1 span {
+    color: var(--success);
+}
+
+.tagline {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+/* Role Selector */
+.role-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.role-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.role-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.role-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+}
+
+.teacher-role::before {
+    background: linear-gradient(90deg, var(--primary), var(--info));
+}
+
+.student-role::before {
+    background: linear-gradient(90deg, var(--secondary), var(--success));
+}
+
+.role-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+}
+
+.teacher-role .role-icon {
+    background: linear-gradient(135deg, var(--primary), var(--info));
+    color: white;
+}
+
+.student-role .role-icon {
+    background: linear-gradient(135deg, var(--secondary), var(--success));
+    color: white;
+}
+
+.role-card h3 {
+    color: var(--dark);
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.role-card p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.enter-btn {
+    width: 50px;
+    height: 50px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+}
+
+.role-card:hover .enter-btn {
+    transform: translateX(10px);
+    background: var(--secondary);
+}
+
+/* Features */
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-weight: 600;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    backdrop-filter: blur(5px);
+}
+
+.feature i {
+    color: var(--success);
+}
+
+/* Input Groups */
+.input-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.input-group.floating input {
+    width: 100%;
+    padding: 20px 45px 20px 20px;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.input-group.floating input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    outline: none;
+}
+
+.input-group.floating label {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    color: #999;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.input-group.floating input:focus + label,
+.input-group.floating input:not(:placeholder-shown) + label {
+    top: 0;
+    font-size: 0.8rem;
+    background: white;
+    padding: 0 10px;
+    color: var(--primary);
+}
+
+.input-group.floating i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+}
+
+/* Buttons */
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    box-shadow: 0 4px 15px rgba(114, 9, 183, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(114, 9, 183, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--dark);
+}
+
+.btn-secondary:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #38b000, #70e000);
+    color: white;
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    animation: fadeIn 0.5s ease;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background: var(--dark);
+    color: white;
+    padding: 30px 0;
+    position: relative;
+}
+
+.sidebar-header {
+    padding: 0 25px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.teacher-avatar {
+    background: linear-gradient(135deg, var(--primary), var(--info));
+}
+
+.student-avatar {
+    background: linear-gradient(135deg, var(--secondary), var(--success));
+}
+
+.user-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.user-info p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.student-score {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.score-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(var(--success) 75%, #eee 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    position: relative;
+}
+
+.score-circle::before {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: var(--dark);
+    border-radius: 50%;
+}
+
+.score-circle span {
+    position: relative;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+}
+
+.score-circle p {
+    position: absolute;
+    bottom: -30px;
+    left: 0;
+    right: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.sidebar-nav {
+    padding: 30px 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-left-color: var(--primary);
+}
+
+.nav-item i {
+    font-size: 1.2rem;
+    width: 24px;
+}
+
+.badge {
+    background: var(--primary);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    margin-left: auto;
+}
+
+.logout-btn {
+    position: absolute;
+    bottom: 30px;
+    left: 25px;
+    right: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    background: #f5f7ff;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.content-header h1 {
+    color: var(--dark);
+    font-size: 2rem;
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.search-box input {
+    padding: 12px 15px 12px 45px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    width: 250px;
+    font-size: 0.9rem;
+}
+
+.notification {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.pulse {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 8px;
+    height: 8px;
+    background: var(--danger);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+}
+
+/* Dashboard Sections */
+.dashboard-section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.dashboard-section.active {
+    display: block;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-header h2 {
+    color: var(--dark);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.add-subject-form,
+.test-controls {
+    display: flex;
+    gap: 15px;
+}
+
+.select-box {
+    padding: 12px 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: white;
+    font-size: 0.9rem;
+    min-width: 200px;
+}
+
+/* Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.card-badge {
+    background: var(--primary);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.card-content {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.card-footer {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+/* Table */
+.table-container {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    background: var(--dark);
+    color: white;
+    padding: 20px;
+    font-weight: 600;
+}
+
+.table-body {
+    padding: 20px;
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+/* Results Summary */
+.results-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.stat-card:nth-child(1) .stat-icon {
+    background: linear-gradient(135deg, var(--success), var(--info));
+}
+
+.stat-card:nth-child(2) .stat-icon {
+    background: linear-gradient(135deg, var(--warning), #ff9e00);
+}
+
+.stat-card:nth-child(3) .stat-icon {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.stat-card h3 {
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.modal.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content.large {
+    max-width: 800px;
+}
+
+.modal-content.xlarge {
+    max-width: 1000px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h2 {
+    color: var(--dark);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: var(--dark);
+}
+
+.modal-footer {
+    padding: 25px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+/* Test Interface */
+.test-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+}
+
+.test-info h2 {
+    color: white;
+    margin-bottom: 5px;
+}
+
+.test-timer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.test-progress {
+    padding: 20px 25px;
+    background: white;
+    border-bottom: 1px solid #eee;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #eee;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--success), var(--info));
+    width: 10%;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.question-container {
+    padding: 30px;
+}
+
+.question-text {
+    font-size: 1.2rem;
+    color: var(--dark);
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.options-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.option-btn {
+    padding: 20px;
+    border: 2px solid #eee;
+    border-radius: 15px;
+    background: white;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1rem;
+}
+
+.option-btn:hover {
+    border-color: var(--primary);
+    background: rgba(67, 97, 238, 0.05);
+}
+
+.option-btn.selected {
+    border-color: var(--success);
+    background: rgba(76, 201, 240, 0.1);
+}
+
+.option-letter {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #666;
+}
+
+.option-btn.selected .option-letter {
+    background: var(--success);
+    color: white;
+}
+
+.test-footer {
+    padding: 25px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 2000;
+    animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.toast.success {
+    border-left: 5px solid var(--success);
+}
+
+.toast.error {
+    border-left: 5px solid var(--danger);
+}
+
+.toast i {
+    font-size: 1.5rem;
+}
+
+.toast.success i {
+    color: var(--success);
+}
+
+.toast.error i {
+    color: var(--danger);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        padding: 20px;
+    }
+    
+    .sidebar-nav {
+        display: flex;
+        overflow-x: auto;
+        padding: 20px 0;
+    }
+    
+    .nav-item {
+        flex-direction: column;
+        text-align: center;
+        min-width: 100px;
+        padding: 15px;
+    }
+    
+    .logout-btn {
+        position: static;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .role-selector {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        gap: 20px;
+        align-items: stretch;
+    }
+    
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        width: 95%;
+    }
+}
+    </style>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- Home/Login Page -->
+    <div id="homePage" class="page active">
+        <div class="container glass">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>EduTest<span>Pro</span></h1>
+                <p class="tagline">Smart Learning & Assessment Platform</p>
+            </div>
+            
+            <div class="role-selector">
+                <div class="role-card teacher-role" onclick="showView('teacherLogin')">
+                    <div class="role-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Teacher Portal</h3>
+                    <p>Create tests, manage students, and track progress</p>
+                    <div class="enter-btn">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <div class="role-card student-role" onclick="showView('studentLogin')">
+                    <div class="role-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Student Portal</h3>
+                    <p>Take tests, view results, and improve skills</p>
+                    <div class="enter-btn">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-bolt"></i>
+                    <span>Instant Results</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Progress Analytics</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure Platform</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Login -->
+    <div id="teacherLogin" class="page">
+        <div class="container glass">
+            <button class="back-btn" onclick="showView('homePage')">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            
+            <div class="login-header">
+                <div class="login-icon teacher-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h2>Teacher Access</h2>
+                <p>Enter your credentials to manage your classroom</p>
+            </div>
+            
+            <form id="teacherLoginForm" onsubmit="handleTeacherLogin(event)">
+                <div class="input-group floating">
+                    <input type="text" id="teacherEmail" required>
+                    <label>Email / Username</label>
+                    <i class="fas fa-user"></i>
+                </div>
+                
+                <div class="input-group floating">
+                    <input type="password" id="teacherPassword" required>
+                    <label>Password</label>
+                    <i class="fas fa-lock"></i>
+                    <button type="button" class="toggle-password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <button type="submit" class="btn btn-primary login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Access Dashboard
+                </button>
+                
+                <div class="demo-credentials">
+                    <p><i class="fas fa-info-circle"></i> Demo: admin / admin123</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Teacher Dashboard -->
+    <div id="teacherDashboard" class="page">
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <div class="user-info">
+                        <div class="avatar teacher-avatar">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div>
+                            <h3>Teacher</h3>
+                            <p>Administrator</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" onclick="showTeacherView('students')">
+                        <i class="fas fa-users"></i>
+                        <span>Students</span>
+                        <span class="badge" id="studentCount">0</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showTeacherView('subjects')">
+                        <i class="fas fa-book"></i>
+                        <span>Subjects</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showTeacherView('tests')">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Tests</span>
+                        <span class="badge" id="testCount">0</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showTeacherView('results')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Results</span>
+                    </a>
+                </nav>
+                
+                <button class="logout-btn" onclick="handleLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Header -->
+                <div class="content-header">
+                    <h1 id="dashboardTitle">Students Management</h1>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search...">
+                        </div>
+                        <div class="notification">
+                            <i class="fas fa-bell"></i>
+                            <span class="pulse"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Content -->
+                <div class="dashboard-content">
+                    <!-- Students Section -->
+                    <div id="teacherStudents" class="dashboard-section active">
+                        <div class="section-header">
+                            <h2><i class="fas fa-users"></i> Students List</h2>
+                            <button class="btn btn-primary" onclick="showAddStudentForm()">
+                                <i class="fas fa-user-plus"></i> Add Student
+                            </button>
+                        </div>
+                        <div id="studentsList" class="cards-grid"></div>
+                    </div>
+
+                    <!-- Subjects Section -->
+                    <div id="teacherSubjects" class="dashboard-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-book"></i> Subjects</h2>
+                            <div class="add-subject-form">
+                                <input type="text" id="newSubjectName" placeholder="New subject name...">
+                                <button class="btn btn-primary" onclick="addSubject()">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                        <div id="subjectsList" class="cards-grid"></div>
+                    </div>
+
+                    <!-- Tests Section -->
+                    <div id="teacherTests" class="dashboard-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-file-alt"></i> Tests Management</h2>
+                            <div class="test-controls">
+                                <select id="testSubjectSelect" class="select-box" onchange="loadTestsForSubject()">
+                                    <option value="">All Subjects</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="showCreateTestForm()">
+                                    <i class="fas fa-plus-circle"></i> Create Test
+                                </button>
+                            </div>
+                        </div>
+                        <div id="testsList" class="cards-grid"></div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div id="teacherResults" class="dashboard-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-chart-bar"></i> Test Results</h2>
+                            <select class="select-box" onchange="filterResults(this.value)">
+                                <option value="all">All Tests</option>
+                            </select>
+                        </div>
+                        <div id="resultsList" class="table-container">
+                            <div class="table-header">
+                                <div>Student</div>
+                                <div>Test</div>
+                                <div>Score</div>
+                                <div>Date</div>
+                                <div>Status</div>
+                            </div>
+                            <div class="table-body" id="resultsTableBody"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="page">
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <div class="sidebar student-sidebar">
+                <div class="sidebar-header">
+                    <div class="user-info">
+                        <div class="avatar student-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div>
+                            <h3 id="studentName">Student</h3>
+                            <p>Learner</p>
+                        </div>
+                    </div>
+                    <div class="student-score">
+                        <div class="score-circle">
+                            <span id="avgScore">0%</span>
+                            <p>Average</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" onclick="showStudentView('availableTests')">
+                        <i class="fas fa-list-alt"></i>
+                        <span>Available Tests</span>
+                        <span class="badge" id="availableTestsCount">0</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showStudentView('myResults')">
+                        <i class="fas fa-award"></i>
+                        <span>My Results</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showStudentView('progress')">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Progress</span>
+                    </a>
+                </nav>
+                
+                <button class="logout-btn" onclick="handleLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Header -->
+                <div class="content-header">
+                    <h1 id="studentDashboardTitle">Available Tests</h1>
+                    <div class="header-actions">
+                        <div class="time-display">
+                            <i class="fas fa-clock"></i>
+                            <span id="currentTime">00:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Content -->
+                <div class="dashboard-content">
+                    <!-- Available Tests Section -->
+                    <div id="studentAvailableTests" class="dashboard-section active">
+                        <div class="section-header">
+                            <h2><i class="fas fa-list-alt"></i> Tests Available</h2>
+                            <select id="studentSubjectSelect" class="select-box" onchange="loadAvailableTests()">
+                                <option value="">All Subjects</option>
+                            </select>
+                        </div>
+                        <div id="availableTestsList" class="cards-grid"></div>
+                    </div>
+
+                    <!-- My Results Section -->
+                    <div id="studentMyResults" class="dashboard-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-award"></i> My Performance</h2>
+                        </div>
+                        <div class="results-summary">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h3 id="testsTaken">0</h3>
+                                    <p>Tests Taken</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div>
+                                    <h3 id="highScore">0%</h3>
+                                    <p>Highest Score</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <h3 id="avgResult">0%</h3>
+                                    <p>Average Score</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="myResultsList" class="table-container">
+                            <!-- Results table will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Progress Section -->
+                    <div id="studentProgress" class="dashboard-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-chart-line"></i> Learning Progress</h2>
+                        </div>
+                        <div class="progress-chart">
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Login -->
+    <div id="studentLogin" class="page">
+        <div class="container glass">
+            <button class="back-btn" onclick="showView('homePage')">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            
+            <div class="login-header">
+                <div class="login-icon student-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h2>Student Access</h2>
+                <p>Enter your credentials to start learning</p>
+            </div>
+            
+            <form id="studentLoginForm" onsubmit="handleStudentLogin(event)">
+                <div class="input-group floating">
+                    <input type="text" id="studentLoginName" required>
+                    <label>Name / Email</label>
+                    <i class="fas fa-user"></i>
+                </div>
+                
+                <div class="input-group floating">
+                    <input type="password" id="studentLoginPassword" required>
+                    <label>Password</label>
+                    <i class="fas fa-lock"></i>
+                    <button type="button" class="toggle-password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <button type="submit" class="btn btn-primary login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Enter Dashboard
+                </button>
+                
+                <div class="login-footer">
+                    <p>Contact your teacher for login credentials</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="addStudentModal" class="modal">
+        <div class="modal-content slide-in">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Add New Student</h2>
+                <button class="close" onclick="closeModal('addStudentModal')">&times;</button>
+            </div>
+            <form onsubmit="handleAddStudent(event)">
+                <div class="input-group">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="studentName" required>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="studentEmail" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addStudentModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="createTestModal" class="modal">
+        <div class="modal-content slide-in large">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus-circle"></i> Create New Test</h2>
+                <button class="close" onclick="closeModal('createTestModal')">&times;</button>
+            </div>
+            <form id="createTestForm" onsubmit="handleCreateTest(event)">
+                <div class="input-group">
+                    <label><i class="fas fa-pen"></i> Test Name</label>
+                    <input type="text" id="testName" required>
+                </div>
+                <div id="questionsContainer"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="addQuestion()">
+                        <i class="fas fa-plus"></i> Add Question
+                    </button>
+                    <button type="submit" class="btn btn-primary">Create Test</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="takeTestModal" class="modal">
+        <div class="modal-content slide-in xlarge">
+            <div class="test-header">
+                <div class="test-info">
+                    <h2 id="testTitle">Test</h2>
+                    <div class="test-timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">60:00</span>
+                    </div>
+                </div>
+                <button class="close" onclick="closeModal('takeTestModal')">&times;</button>
+            </div>
+            <div class="test-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="testProgress"></div>
+                </div>
+                <div class="progress-text">
+                    Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span>
+                </div>
+            </div>
+            <form id="takeTestForm" onsubmit="handleSubmitTest(event)">
+                <div id="testQuestionsContainer"></div>
+                <div class="test-footer">
+                    <button type="button" class="btn btn-secondary" onclick="previousQuestion()">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="nextQuestion()">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-paper-plane"></i> Submit Test
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
